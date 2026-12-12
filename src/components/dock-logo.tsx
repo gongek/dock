@@ -46,7 +46,13 @@ function sampleHasLogo(imageData: ImageData) {
   return bright > 12;
 }
 
-export function DockLogo({ className }: { className?: string }) {
+export function DockLogo({
+  className,
+  backgroundBlur = false,
+}: {
+  className?: string;
+  backgroundBlur?: boolean;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
   const [textureReady, setTextureReady] = useState(false);
@@ -142,6 +148,12 @@ export function DockLogo({ className }: { className?: string }) {
 
   return (
     <div className={`relative aspect-square ${logoClassName}`}>
+      {backgroundBlur ? (
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 z-0 aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(143,208,255,0.2)_0%,rgba(97,189,255,0.08)_45%,transparent_72%)] blur-2xl sm:blur-3xl"
+          aria-hidden
+        />
+      ) : null}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/dock-logo.svg"

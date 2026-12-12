@@ -1,22 +1,30 @@
-import "boxicons/css/boxicons.min.css";
-import { CtaSection } from "@/components/landing/cta-section";
-import { FeaturesSection } from "@/components/landing/features-section";
+import Link from "next/link";
 import { HeroSection } from "@/components/landing/hero-section";
-import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingMotion } from "@/components/landing/landing-motion";
-import { LandingNav } from "@/components/landing/landing-nav";
+import {
+  LEGAL_OWNER_NAME,
+  LEGAL_OWNER_WEBSITE,
+} from "@/lib/policiesConstants";
 
 export function HomePage() {
   return (
     <div className="flex min-h-full flex-1 flex-col overflow-x-clip">
-      <LandingNav />
       <LandingMotion>
-        <main className="flex-1">
+        <main className="flex min-h-full flex-1 flex-col">
           <HeroSection />
-          <FeaturesSection />
-          <CtaSection />
+          <p className="shrink-0 pb-8 text-center text-xs tracking-wide text-zinc-600">
+            © 2026 Dock is a product of{" "}
+            <Link
+              href={LEGAL_OWNER_WEBSITE}
+              className="text-zinc-500 underline-offset-2 transition-colors hover:text-zinc-400 hover:underline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {LEGAL_OWNER_NAME}
+            </Link>
+            .
+          </p>
         </main>
-        <LandingFooter />
       </LandingMotion>
     </div>
   );

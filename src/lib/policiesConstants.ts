@@ -3,6 +3,9 @@
 /** Legal contracting party. */
 export const LEGAL_OWNER_NAME = "Surf Online";
 
+/** Public site for the legal entity behind Dock. */
+export const LEGAL_OWNER_WEBSITE = "https://surfonline.eu";
+
 /** Customer-facing trade name for Dock at dock.surf. */
 export const DOCK_TRADE_NAME = "Dock";
 
